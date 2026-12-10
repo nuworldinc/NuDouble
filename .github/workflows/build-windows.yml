@@ -16,7 +16,8 @@ jobs:
 
       - name: Build NuDouble
         shell: pwsh
-        run: ./NuDouble/build-windows.ps1
+        working-directory: NuDouble
+        run: ./build-windows.ps1
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
