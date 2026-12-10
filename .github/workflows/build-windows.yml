@@ -1,0 +1,27 @@
+name: Build Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone JUCE 8.0.4 beside the project
+        shell: pwsh
+        run: git clone --depth 1 --branch 8.0.4 https://github.com/juce-framework/JUCE.git JUCE
+
+      - name: Build NuDouble
+        shell: pwsh
+        run: ./NuDouble/build-windows.ps1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NuDouble-Windows
+          path: |
+            NuDouble/build-windows/NuDouble_artefacts/Release/VST3/NuDouble.vst3
+            NuDouble/build-windows/NuDouble_artefacts/Release/Standalone/NuDouble.exe
